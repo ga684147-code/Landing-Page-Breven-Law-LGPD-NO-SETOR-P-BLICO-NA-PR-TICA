@@ -97,6 +97,10 @@ h1 em, h2 em { font-style: normal; }
 .hero-accent { position: absolute; background-repeat: no-repeat; background-size: contain; pointer-events: none; }
 .hero-accent-yellow { top: 0; right: 13.8%; width: min(29%, 554px); aspect-ratio: 554 / 299; background-image: url("/abertura/figma/amarelo.svg"); }
 .hero-accent-violet { bottom: 28%; left: 0; width: min(15%, 286px); aspect-ratio: 285 / 562; background-image: url("/abertura/figma/violeta.svg"); }
+@media (width > 760px) {
+  .hero-art { background: #121925 url("/abertura/figma/fundo-desktop.webp") right top / cover no-repeat; }
+  .hero-art > div { display: none; }
+}
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 600px) minmax(230px, 1fr);
