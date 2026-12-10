@@ -115,17 +115,19 @@ export function ModuleCarousel({ footer }: { footer: ReactNode }) {
               const number = String(index + 1).padStart(2, "0");
               return (
                 <li className="module-mobile-card" key={module.title}>
-                  <div className="module-mobile-heading">
-                    <img src={`/modulos/${number}.webp`} alt="" width={92} height={112} decoding="async" />
-                    <div>
+                  <div className="module-mobile-surface">
+                    <div className="module-mobile-heading">
                       <div className="module-mobile-card-top">
-                        <span className="module-mobile-icon"><Icon size={18} strokeWidth={1.75} aria-hidden /></span>
-                        <span className="module-number">Módulo {number}</span>
+                        <Icon size={24} strokeWidth={1.5} aria-hidden />
+                        <span>Módulo {number}</span>
+                        <span className="module-mobile-number" aria-hidden>{number}</span>
                       </div>
-                      <h3>{module.title}</h3>
+                      <img src={`/modulos/${number}.webp`} alt="" width={225} height={207} decoding="async" />
                     </div>
+                    <h3>{module.title}</h3>
+                    <p>{module.description}</p>
+                    <ul className="module-mobile-topics">{module.topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
                   </div>
-                  <p>{module.description}</p>
                 </li>
               );
             })}
