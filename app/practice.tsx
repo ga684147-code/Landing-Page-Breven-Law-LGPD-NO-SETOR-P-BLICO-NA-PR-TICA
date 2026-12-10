@@ -19,7 +19,7 @@ export function Practice() {
             {deliverables.map((item, index) => (
               <li className="practice-card" key={item.title} style={{ "--card-index": index } as CSSProperties}>
                 <span className="icon-tile">
-                  <img src={`/pratica/${icons[index]}.svg`} width="20" height="20" alt="" />
+                  <img src={`/pratica/${icons[index]}.svg`} width="32" height="32" alt="" />
                 </span>
                 <div>
                   <h3>{item.title}</h3>

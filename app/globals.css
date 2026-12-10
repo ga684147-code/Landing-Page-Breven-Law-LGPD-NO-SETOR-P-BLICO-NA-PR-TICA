@@ -228,9 +228,9 @@ h1 em { display: block; color: var(--yellow); }
   background: #fff;
   box-shadow: 0 12px 32px #10253b12;
 }
-.practice-card .icon-tile { background: var(--yellow); }
-.practice-card h3 { margin-bottom: 9px; color: var(--ink); font-size: clamp(1.375rem, 2vw, 1.8125rem); line-height: 1.15; letter-spacing: -.025em; }
-.practice-card p { font-size: clamp(1.0625rem, 1.45vw, 1.3125rem); line-height: 1.5; font-weight: 500; color: var(--muted); }
+.practice-card .icon-tile { width: 64px; height: 64px; border-radius: 14px; background: var(--yellow); }
+.practice-card h3 { margin-bottom: 9px; color: var(--ink); font-size: clamp(1.625rem, 2.8vw, 2.25rem); line-height: 1.15; letter-spacing: -.025em; }
+.practice-card p { font-size: clamp(1.1875rem, 1.95vw, 1.5rem); line-height: 1.5; font-weight: 500; color: var(--muted); }
 .practice-outcome { display: block; align-content: center; background: #1e1c3f; border-color: #1e1c3f; }
 .practice-outcome p { color: #e6e6e6; }
 @media (min-width: 900px) {
