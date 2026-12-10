@@ -208,28 +208,45 @@ h1 em { display: block; color: var(--yellow); }
   background: #fdfdfd;
   padding-block: 76px clamp(40px, 4vw, 64px);
 }
-.practice-intro { text-align: center; }
-.practice-intro .eyebrow { justify-content: center; }
-.practice h2 { max-width: 925px; margin: 18px auto 0; font-size: clamp(35px, 4.3vw, 50px); line-height: 1.04; letter-spacing: -.06em; }
+.practice-content { max-width: 1152px; }
+.practice-layout { display: grid; gap: 32px; }
+.practice-intro { align-self: start; }
+.practice h2 { margin-top: 18px; font-size: clamp(34px, 3.45vw, 50px); line-height: 1.04; letter-spacing: -.06em; }
 .practice h2 em { display: block; color: #4e5e79; }
-.practice-description { max-width: 719px; margin: 15px auto 0; color: var(--muted); font-size: clamp(16px, 2.25vw, 20px); font-weight: 500; line-height: 1.32; }
-.practice-cards { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 398fr) minmax(0, 439fr); grid-template-rows: minmax(179px, auto) repeat(2, minmax(157px, auto)); gap: 8px 12px; max-width: 855px; margin: 40px auto 0; }
-.practice-cards::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 51%; width: 853px; height: 802px; background: url("/pratica/brilho.svg") no-repeat center; transform: translate(-50%, -50%); pointer-events: none; }
-.practice-grid { display: contents; }
-.practice-card { display: flex; align-items: flex-start; gap: 16px; padding: 30px 19px 20px; border: 1px solid #e8e8e8; border-radius: 9px; background: #fffc; }
+.practice-description { max-width: 62ch; margin-top: 15px; color: var(--muted); font-size: clamp(1rem, 1.35vw, 1.1875rem); font-weight: 500; line-height: 1.45; }
+.practice-cards { display: grid; gap: 22px; width: 100%; max-width: 480px; margin-inline: auto; }
+.practice-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 22px;
+  aspect-ratio: 1;
+  padding: clamp(24px, 3.3vw, 48px);
+  border: 1px solid #e0e5eb;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 32px #10253b12;
+}
 .practice-card .icon-tile { background: var(--yellow); }
-.practice-card h3 { margin: 3px 0 4px; color: var(--ink); font-size: 19px; line-height: 1.2; letter-spacing: -.025em; }
-.practice-card p { max-width: 334px; font-size: 15px; line-height: 1.55; font-weight: 500; color: var(--muted); }
-.practice-outcome { align-self: stretch; padding: 29px 21px 22px; border-radius: 8px; background: #1e1c3f; color: #e6e6e6; font-size: 18px; line-height: 25px; font-weight: 500; }
-.practice-outcome strong { font-weight: 900; }
+.practice-card h3 { margin-bottom: 9px; color: var(--ink); font-size: clamp(1.375rem, 2vw, 1.8125rem); line-height: 1.15; letter-spacing: -.025em; }
+.practice-card p { font-size: clamp(1.0625rem, 1.45vw, 1.3125rem); line-height: 1.5; font-weight: 500; color: var(--muted); }
+.practice-outcome { display: block; align-content: center; background: #1e1c3f; border-color: #1e1c3f; }
+.practice-outcome p { color: #e6e6e6; }
+@media (min-width: 900px) {
+  .practice-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); column-gap: clamp(42px, 6.2vw, 96px); }
+}
+@media (min-width: 1024px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
+  .practice-layout { --practice-sticky-top: 96px; }
+  .practice-intro { position: sticky; top: var(--practice-sticky-top); }
+  .practice-cards { padding-bottom: 56px; }
+  .practice-card { position: sticky; top: calc(var(--practice-sticky-top) + var(--card-index) * 7px); }
+}
 .practice-cta { display: flex; justify-content: center; margin-top: 56px; }
 .practice-cta .button { position: relative; width: min(331px, 100%); padding-inline: 49px; text-align: center; text-transform: uppercase; font-weight: 800; }
 .practice-cta .button img { position: absolute; right: 26px; }
 @media (max-width: 760px) {
   .practice { padding-block: 64px 32px; }
-  .practice-cards { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 8px; margin-top: 28px; }
-  .practice-card { padding: 19px 16px; }
-  .practice-outcome { padding: 20px 17px; }
   .practice-cta { margin-top: 32px; }
 }
 
@@ -440,9 +457,6 @@ h1 em { display: block; color: var(--yellow); }
   .challenge-card p,
   .challenge-description,
   .challenge-bottom p,
-  .practice-description,
-  .practice-card p,
-  .practice-outcome,
   .offer-copy > p:not(.eyebrow),
   .offer-card li,
   .checkout-pending p,
@@ -451,10 +465,6 @@ h1 em { display: block; color: var(--yellow); }
     font-size: 1.25rem;
   }
 
-  .practice-description,
-  .practice-outcome {
-    line-height: 1.45;
-  }
 }
 
 .lgpd-goals { list-style: disc; padding-inline-start: 1.25em; }
