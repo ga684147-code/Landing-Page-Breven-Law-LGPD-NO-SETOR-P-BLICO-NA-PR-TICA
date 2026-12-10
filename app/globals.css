@@ -296,6 +296,7 @@ h1 em, h2 em { font-style: normal; }
 .practice-cta .button img { position: absolute; right: 26px; }
 @media (max-width: 760px) {
   .practice { padding-block: 64px 32px; }
+  .practice-outcome { aspect-ratio: auto; }
 }
 
 .offer {
