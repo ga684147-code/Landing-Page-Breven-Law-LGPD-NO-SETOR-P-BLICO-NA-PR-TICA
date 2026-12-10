@@ -153,7 +153,7 @@ h1 em { display: block; color: var(--yellow); }
 .challenge-bottom .button { position: relative; width: min(270px, 100%); padding-inline: 45px; margin-top: 34px; text-transform: uppercase; }
 .challenge-bottom .button img { position: absolute; top: 50%; right: 25px; transform: translateY(-50%); }
 .section-grid > p, .section-bottom p, .offer-copy > p:not(.eyebrow) { max-width: 62ch; line-height: 1.65; font-size: 16px; color: var(--muted); }
-.section-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 23px 36px; margin-top: 44px; }
+.section-bottom { display: flex; align-items: flex-end; justify-content: center; gap: 23px 36px; margin-top: 44px; }
 .section-bottom p + p { margin-top: 9px; }
 .section-bottom .button { flex: none; }
 .challenge-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 13px; }
