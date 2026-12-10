@@ -170,9 +170,11 @@ h1 em { display: block; color: var(--yellow); }
 .module-pinned { display: grid; grid-template-columns: 1fr 1.14fr; gap: clamp(24px, 5vw, 76px); }
 .module-list { display: grid; align-content: center; }
 .module-list li { border-bottom: 1px solid #d7e6f029; }
-.module-list button { width: 100%; min-height: 55px; display: grid; grid-template-columns: 35px 1fr auto; align-items: center; text-align: left; gap: 12px; color: #cdd9e2; padding: 8px 9px; cursor: pointer; background: transparent; border-radius: 6px; transition: color .28s, background-color .28s; }
+.module-list button { width: 100%; min-height: 55px; display: grid; grid-template-columns: 35px 1fr auto; align-items: center; text-align: left; gap: 12px; color: #afb8c0; padding: 8px 9px; cursor: pointer; background: transparent; border-radius: 6px; transition: color .28s, background-color .28s; }
+.module-list button > span:nth-child(2) { font-size: clamp(1.125rem, 1.4vw, 1.25rem); line-height: 1.25; }
+.module-list .module-number { font-size: .9375rem; }
 .module-list button:hover { background: #fff1; }
-.module-list button[aria-pressed="true"] { color: var(--white); }
+.module-list button[aria-pressed="true"] { color: var(--white); background-color: rgb(255 255 255 / 20%); }
 .module-list button[aria-pressed="true"] svg, .module-list button[aria-pressed="true"] .module-number { color: var(--yellow); }
 .module-number { font-size: 13px; font-variant-numeric: tabular-nums; color: #9aaab9; }
 .module-mobile-run { display: none; }
