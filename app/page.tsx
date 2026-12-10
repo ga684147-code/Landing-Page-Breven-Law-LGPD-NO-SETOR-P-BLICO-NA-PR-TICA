@@ -55,7 +55,7 @@ export default function Page() {
 
         <section id="modulos" className="section modules" aria-labelledby="modules-title">
           <div className="container">
-            <Reveal className="section-grid">
+            <Reveal className="modules-intro">
               <div><p className="eyebrow"><span /> Conteúdo do curso</p><h2 id="modules-title">{moduleTitle[0]}: <em>{moduleTitle[1]}</em></h2></div>
               <div className="lgpd-stack">{moduleBody.map(text => <p key={text}>{text}</p>)}</div>
             </Reveal>
