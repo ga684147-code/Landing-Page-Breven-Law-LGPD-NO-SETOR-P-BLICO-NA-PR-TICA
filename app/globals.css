@@ -240,18 +240,23 @@ h1 em { display: block; color: var(--yellow); }
 @media (min-width: 900px) {
   .practice-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); column-gap: clamp(42px, 6.2vw, 96px); }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .practice-cards { --practice-sticky-top: 76px; --practice-stack-step: 5px; padding-bottom: 40px; }
+  .practice-card { position: sticky; top: calc(var(--practice-sticky-top) + var(--card-index) * var(--practice-stack-step)); }
+}
 @media (min-width: 1024px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
   .practice-layout { --practice-sticky-top: 96px; }
   .practice-intro { position: sticky; top: var(--practice-sticky-top); }
-  .practice-cards { padding-bottom: 56px; }
-  .practice-card { position: sticky; top: calc(var(--practice-sticky-top) + var(--card-index) * 7px); }
+  .practice-cards { --practice-stack-step: 7px; padding-bottom: 56px; }
 }
-.practice-cta { display: flex; justify-content: center; margin-top: 56px; }
+@media (min-width: 761px) {
+  .practice-cards { --practice-sticky-top: 96px; }
+}
+.practice-cta { display: flex; margin-top: 26px; }
 .practice-cta .button { position: relative; width: min(331px, 100%); padding-inline: 49px; text-align: center; text-transform: uppercase; font-weight: 800; }
 .practice-cta .button img { position: absolute; right: 26px; }
 @media (max-width: 760px) {
   .practice { padding-block: 64px 32px; }
-  .practice-cta { margin-top: 32px; }
 }
 
 .offer {

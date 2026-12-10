@@ -13,6 +13,9 @@ export function Practice() {
             <p className="eyebrow"><span /> Prática e entregáveis</p>
             <h2 id="practice-title">{practiceTitle[0]}. <em>{practiceTitle[1]}</em></h2>
             {practiceBody.map(text => <p className="practice-description" key={text}>{text}</p>)}
+            <div className="practice-cta">
+              <PurchaseLink icon={<img src="/pratica/seta.svg" width="17" height="17" alt="" />} />
+            </div>
           </div>
 
           <ul className="practice-cards" aria-label="Entregáveis do curso">
@@ -31,10 +34,6 @@ export function Practice() {
               {practiceEnd.map(text => <p key={text}>{text}</p>)}
             </li>
           </ul>
-        </div>
-
-        <div className="practice-cta">
-          <PurchaseLink icon={<img src="/pratica/seta.svg" width="17" height="17" alt="" />} />
         </div>
       </div>
     </section>
