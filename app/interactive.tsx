@@ -168,13 +168,21 @@ export function ModuleTrail({ footer }: { footer: ReactNode }) {
           <div className="module-visual" id="module-visual">
             {modules.map((module, index) => {
               const Icon = moduleIcons[index];
+              const number = String(index + 1).padStart(2, "0");
               return (
                 <div className="module-sheet" key={module.title} data-current={active === index} aria-hidden={active !== index}>
-                  <div className="module-sheet-top"><Icon size={20} aria-hidden /><span>Módulo {index + 1} / {modules.length}</span></div>
-                  <span className="sheet-number" aria-hidden>{String(index + 1).padStart(2, "0")}</span>
-                  <h3>{module.title}</h3>
-                  <p>{module.description}</p>
-                  <ul>{module.topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
+                  <div className="module-sheet-media">
+                    <img src={`/modulos/${number}.webp`} alt="" decoding="async" />
+                  </div>
+                  <div className="module-sheet-copy">
+                    <div className="module-sheet-top"><Icon size={18} aria-hidden /><span>Módulo {number}</span></div>
+                    <div className="module-sheet-heading">
+                      <span className="sheet-number" aria-hidden>{number}</span>
+                      <h3>{module.title}</h3>
+                    </div>
+                    <p>{module.description}</p>
+                    <ul>{module.topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
+                  </div>
                 </div>
               );
             })}

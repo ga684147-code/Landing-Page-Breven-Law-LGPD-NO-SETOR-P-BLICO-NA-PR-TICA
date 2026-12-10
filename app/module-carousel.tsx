@@ -107,18 +107,24 @@ export function ModuleCarousel({ footer }: { footer: ReactNode }) {
 
   return (
     <div className="module-mobile-run" ref={run}>
-      <div className="module-mobile-pin" ref={pin} role="region" aria-label="Carrossel com os seis módulos do curso">
+      <div className="module-mobile-pin" ref={pin} role="region" aria-label="Carrossel dos módulos do curso">
         <div className="module-mobile-viewport" ref={viewport} onScroll={syncActive}>
           <ol className="module-mobile-track" ref={trackRef}>
             {modules.map((module, index) => {
               const Icon = moduleIcons[index];
+              const number = String(index + 1).padStart(2, "0");
               return (
                 <li className="module-mobile-card" key={module.title}>
-                  <div className="module-mobile-card-top">
-                    <span className="module-mobile-icon"><Icon size={22} strokeWidth={1.75} aria-hidden /></span>
-                    <span className="module-number">{String(index + 1).padStart(2, "0")}</span>
+                  <div className="module-mobile-heading">
+                    <img src={`/modulos/${number}.webp`} alt="" width={92} height={112} decoding="async" />
+                    <div>
+                      <div className="module-mobile-card-top">
+                        <span className="module-mobile-icon"><Icon size={18} strokeWidth={1.75} aria-hidden /></span>
+                        <span className="module-number">Módulo {number}</span>
+                      </div>
+                      <h3>{module.title}</h3>
+                    </div>
                   </div>
-                  <h3>{module.title}</h3>
                   <p>{module.description}</p>
                 </li>
               );
