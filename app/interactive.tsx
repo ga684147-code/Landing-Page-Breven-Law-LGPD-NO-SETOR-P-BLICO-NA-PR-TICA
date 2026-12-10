@@ -94,6 +94,7 @@ export function Hero() {
           <div className="hero-underlay" />
           <div className="hero-accent hero-accent-yellow" />
           <div className="hero-photo" />
+          <div className="hero-object" />
           <div className="hero-shade" />
           <div className="hero-pattern" />
           <div className="hero-accent hero-accent-violet" />
@@ -101,8 +102,14 @@ export function Hero() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="eyebrow"><span /> {courseTitle}</p>
-            <h1 id="hero-title">{heroTitle[0]}. <em>{heroTitle[1]}</em></h1>
-            {heroBody.map(text => <p className="hero-description" key={text}>{text}</p>)}
+            <h1 id="hero-title">
+              <span>{heroTitle[0][0]} <em>{heroTitle[0][1]}</em></span>
+              <span>{heroTitle[1][0]} <em>{heroTitle[1][1]}</em>?</span>
+            </h1>
+            {heroBody.map(text => {
+              const [before, after] = text.split("LGPD");
+              return <p className="hero-description" key={text}>{before}{after && <><strong>LGPD</strong>{after}</>}</p>;
+            })}
             <div className="hero-actions">
               <PurchaseLink icon={<>
                 <img src="/desafio/seta.svg" width="9" height="9" alt="" />
@@ -110,18 +117,20 @@ export function Hero() {
               </>} />
               <a className="text-link" href="#modulos">Ver os módulos <img src="/abertura/seta-modulos.svg" width="16" height="16" alt="" /></a>
             </div>
-            <ul className="hero-format lgpd-format">{heroFormat.map(text => <li key={text}>{text}</li>)}</ul>
+            <ul className="hero-format">{heroFormat.map(text => <li key={text}>{text}</li>)}</ul>
           </div>
           <aside className="hero-note" aria-label="Aplicação prática do curso">
-            <div className="hero-note-icon"><img src="/abertura/livro.svg" width="32" height="32" alt="" /></div>
-            <p><strong>Neste curso, você vai aprender a</strong></p>
+            <div className="hero-note-heading">
+              <div className="hero-note-icon"><img src="/abertura/figma/livro.svg" width="32" height="32" alt="" /></div>
+              <p><strong>Neste curso, você vai aprender a</strong></p>
+            </div>
             <ul className="lgpd-goals">{heroTopics.map(text => <li key={text}>{text}</li>)}</ul>
           </aside>
         </div>
         <div className="hero-edge" aria-hidden />
         <a className="scroll-cue" href="#desafio">
           <span>Role para explorar</span>
-          <span className="scroll-cue-icon"><img src="/abertura/seta-rolagem.svg" width="101" height="53" alt="" /></span>
+          <span className="scroll-cue-icon"><img src="/abertura/figma/rolagem.svg" width="101" height="53" alt="" /></span>
         </a>
       </div>
     </section>

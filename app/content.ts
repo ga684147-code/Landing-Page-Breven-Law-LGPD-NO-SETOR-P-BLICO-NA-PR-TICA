@@ -1,8 +1,8 @@
 export const courseTitle = "LGPD no Setor Público na Prática";
 
 export const heroTitle = [
-  "Sua instituição precisa proteger dados pessoais",
-  "Mas você sabe como fazer isso sem comprometer a transparência pública?"
+  ["Sua instituição precisa proteger", "dados pessoais."],
+  ["Mas você sabe como fazer isso sem comprometer a", "transparência pública"]
 ];
 
 export const heroBody = [
@@ -19,10 +19,10 @@ export const heroTopics = [
 ];
 
 export const heroFormat = [
-  "Curso on-line",
-  "4 horas de capacitação",
-  "23 vídeos curtos",
-  "Certificado mediante conclusão das atividades."
+  "Curso online",
+  "Aulas curtas",
+  "Aplicação prática",
+  "Acesso autoinstrucional"
 ];
 
 export const challengeTitle = "Sua instituição pode estar tratando dados pessoais todos os dias sem ter clareza sobre os riscos envolvidos.";
