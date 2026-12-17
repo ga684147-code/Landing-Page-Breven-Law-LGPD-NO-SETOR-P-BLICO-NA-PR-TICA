@@ -151,12 +151,19 @@ h1 em, h2 em { font-style: normal; }
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
-  transform: rotate(2deg);
   border: 1px solid #85a6c061;
   border-radius: 13px;
   background: linear-gradient(146deg, #152e45 0%, #091a29 67%);
   color: var(--white);
   padding: clamp(18px, 3vw, 40px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folio { animation: folio-float 6s ease-in-out infinite; }
+
+  @keyframes folio-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-9px) rotate(2deg); }
+  }
 }
 .folio::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(133deg, transparent 61%, #abbed10b 61%, transparent 77%); }
 .folio-top { display: flex; align-items: center; gap: 9px; padding-bottom: 15px; border-bottom: 1px solid #9bb2c32f; font-size: 12px; font-weight: 700; }
